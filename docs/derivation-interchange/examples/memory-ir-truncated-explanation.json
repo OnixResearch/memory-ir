@@ -1,0 +1,59 @@
+{
+  "interchange": "derivation-interchange/1",
+  "snapshot": {
+    "snapshot_id": "derived-from-disable@opened",
+    "source_revision": {
+      "status": "unavailable",
+      "reason": "the fixture is compiled into the test target; its identity is the crate revision and the frozen fragment digest"
+    },
+    "scope": {
+      "kind": "fixture-artifact-set",
+      "artifacts": ["invoice", "payment", "settled", "shipment", "hold"],
+      "queried_keys": ["order.shipment"]
+    },
+    "epoch": {"status": "absent"},
+    "revisions": {
+      "fact_schema": "memory-ir.derived-state-fixture.v1",
+      "rules": "positive-fragment.v1",
+      "semantics": "ground-instance-fixpoint.all-premise.v1"
+    },
+    "inputs_digest": {"algorithm": "fnv1a64", "value": "16812492302219757987"},
+    "completeness": {"declared": "complete", "reason": null},
+    "relation_inventory": [
+      {
+        "kind": "derived_from",
+        "semantics": "joint positive premise; every input must hold",
+        "availability": {"status": "available", "fact_count": 3}
+      }
+    ],
+    "gaps": []
+  },
+  "request": {
+    "question": {"kind": "value", "key": "order.shipment", "families": ["episode"]},
+    "admitted_relations": ["derived_from"],
+    "limits": {"max_instances": 4096, "max_rounds": 256, "max_explanation": 2}
+  },
+  "result": {
+    "status": {
+      "analysis": "finished",
+      "snapshot": "complete",
+      "question": "in_fragment",
+      "explanation": "truncated",
+      "failure": null
+    },
+    "outcome": "complete",
+    "answer": {"kind": "value", "value": "released", "absence_is_a_claim": true},
+    "derivation": {
+      "claims_minimal": false,
+      "truncated": true,
+      "selected": "shipment",
+      "nodes": [
+        {"id": "settled", "statement": {"artifact": "settled", "value": "yes"}, "premises": ["invoice", "payment"]},
+        {"id": "shipment", "statement": {"artifact": "shipment", "value": "released"}, "premises": ["settled"]}
+      ],
+      "closures": []
+    },
+    "counters": {"derivation_nodes": 2, "premise_references": 3}
+  },
+  "boundary": "test-only cross-check of one declared fixture fragment; confers no admission, retention, publication or truth-verification authority"
+}

@@ -1,0 +1,6 @@
+NEURAL_SCALAR_TENSOR_V1
+binary64-decimal
+shape=2
+weight,bias
+0.125
+-0.0625

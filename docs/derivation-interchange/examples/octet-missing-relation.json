@@ -1,0 +1,69 @@
+{
+  "interchange": "derivation-interchange/1",
+  "snapshot": {
+    "snapshot_id": "b5f2c1d4e6a708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091",
+    "source_revision": {
+      "status": "recorded",
+      "kind": "per-artifact-digest",
+      "entries": [
+        {"artifact_locator": "artifacts/rail-findings.jsonl", "artifact_blake3": "hash-a"},
+        {"artifact_locator": "artifacts/rail-receipt.json", "artifact_blake3": "hash-b"}
+      ]
+    },
+    "scope": {
+      "kind": "index-record-set",
+      "index_schema": "octet-evidence-codebase-index/v1",
+      "normalization": "octet-evidence-codebase-normalization/v1",
+      "index_boundary": "Octet evidence codebase index proves artifact identity and linkage only; it does not claim whole-program correctness, semantic equivalence, complete dependency closure, distributed execution correctness, remote code mobility, standalone Valence release ownership, or formal proof unless a linked formal-proof receipt scopes that claim."
+    },
+    "epoch": {"status": "absent"},
+    "revisions": {
+      "fact_schema": "octet-evidence-codebase-index/v1",
+      "rules": {
+        "status": "unavailable",
+        "reason": "the fixed-rule program is identified by the rule IDs StartSeed and ReachExtension, which carry no revision string"
+      },
+      "semantics": {
+        "status": "unavailable",
+        "reason": "evaluator semantics are carried by RelationSemantics on each edge, which carries no revision string"
+      }
+    },
+    "inputs_digest": {
+      "algorithm": "blake3",
+      "value": "b5f2c1d4e6a708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091",
+      "covers": "the compact JSON encoding of the record set"
+    },
+    "completeness": {"declared": "complete", "reason": null},
+    "relation_inventory": [
+      {"kind": "parent_link", "semantics": "parent_link", "availability": {"status": "available", "fact_count": 2}},
+      {
+        "kind": "asserted_support",
+        "semantics": "asserted_support",
+        "availability": {
+          "status": "unavailable",
+          "reason": "evidence index records expose parent links, source references, shared labels, and content identity but no asserted dependency/support field; an asserted-support query is unavailable rather than inferred"
+        }
+      }
+    ],
+    "gaps": []
+  },
+  "request": {
+    "question": {"kind": "reachable-set", "start_identities": ["rail-1#rule"]},
+    "admitted_relations": ["asserted_support"],
+    "limits": {"depth": 8, "facts": 1024, "tuples": 512, "work": 8192, "memory_bytes": 8388608, "output": 256}
+  },
+  "result": {
+    "status": {
+      "analysis": "finished",
+      "snapshot": "complete",
+      "question": "unavailable",
+      "explanation": "complete",
+      "failure": null
+    },
+    "outcome": "unavailable",
+    "answer": null,
+    "derivation": null,
+    "counters": {"reached_occurrences": 0, "witness_nodes": 0, "selected_edges": 0, "closures": 0, "work_steps": 0, "tuples_derived": 0}
+  },
+  "boundary": "Octet evidence codebase index proves artifact identity and linkage only; it does not claim whole-program correctness, semantic equivalence, complete dependency closure, distributed execution correctness, remote code mobility, standalone Valence release ownership, or formal proof unless a linked formal-proof receipt scopes that claim."
+}

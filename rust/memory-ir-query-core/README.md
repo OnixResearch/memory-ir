@@ -1,0 +1,5 @@
+# neural-stream-memory-ir-query-core
+
+An internal, unpublished `no_std + alloc` epoch-bound query and recall core. It depends directly on the single store-owned `EpochIdentity`, the typed contracts core, and the planner's `DependencyEdge`. It plans explicit authority, scope, sensitivity, bounds, continuation, deterministic pages, and authoritative accelerator comparison, and it validates a page's provenance read: each returned record's recorded dependency edges, bound to the page's epoch and returned only when the query requests provenance. The application shell owns repository scans, provenance reads, optional index/cache adapters, fresh authority observations, and receipts.
+
+This package has no deployment policy, pilot re-export, compatibility alias, or independent published-consumer claim. `publish = false` and sibling path edges still bar publication. Its requirements live in this repository's `specs/memory-repository-query/spec.md` and `specs/memory-repository-query-package/spec.md`, copied from the upstream `.cairn/specs/` and amended here; the `r[verify ...]` identifiers in the tests refer to them.

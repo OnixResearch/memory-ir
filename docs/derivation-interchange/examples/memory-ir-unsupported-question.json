@@ -1,0 +1,50 @@
+{
+  "interchange": "derivation-interchange/1",
+  "snapshot": {
+    "snapshot_id": "supersession@held",
+    "source_revision": {
+      "status": "unavailable",
+      "reason": "the fixture is compiled into the test target; its identity is the crate revision and the frozen fragment digest"
+    },
+    "scope": {
+      "kind": "fixture-artifact-set",
+      "artifacts": ["claim-a", "claim-b", "superseding"],
+      "queried_keys": ["claim.state"]
+    },
+    "epoch": {"status": "absent"},
+    "revisions": {
+      "fact_schema": "memory-ir.derived-state-fixture.v1",
+      "rules": "positive-fragment.v1",
+      "semantics": "ground-instance-fixpoint.all-premise.v1"
+    },
+    "inputs_digest": {"algorithm": "fnv1a64", "value": "16812492302219757987"},
+    "completeness": {"declared": "complete", "reason": null},
+    "relation_inventory": [
+      {
+        "kind": "supersedes",
+        "semantics": "supersession; a newer record replaces an older one, which the declared fragment does not implement",
+        "availability": {"status": "available", "fact_count": 1}
+      }
+    ],
+    "gaps": []
+  },
+  "request": {
+    "question": {"kind": "value", "key": "claim.state", "families": ["candidate_claim"]},
+    "admitted_relations": ["derived_from", "supersedes"],
+    "limits": {"max_instances": 4096, "max_rounds": 256, "max_explanation": 256}
+  },
+  "result": {
+    "status": {
+      "analysis": "finished",
+      "snapshot": "complete",
+      "question": "unsupported",
+      "explanation": "complete",
+      "failure": null
+    },
+    "outcome": "unsupported",
+    "answer": null,
+    "derivation": null,
+    "counters": {"derivation_nodes": 0, "premise_references": 0}
+  },
+  "boundary": "test-only cross-check of one declared fixture fragment; confers no admission, retention, publication or truth-verification authority"
+}

@@ -1,0 +1,81 @@
+{
+  "interchange": "derivation-interchange/1",
+  "snapshot": {
+    "snapshot_id": "c1a2b3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+    "source_revision": {
+      "status": "recorded",
+      "kind": "per-artifact-digest",
+      "entries": [
+        {"artifact_locator": "artifacts/a.json", "artifact_blake3": "hash-a"},
+        {"artifact_locator": "artifacts/b.json", "artifact_blake3": "hash-b"},
+        {"artifact_locator": "artifacts/c.json", "artifact_blake3": "hash-c"}
+      ]
+    },
+    "scope": {
+      "kind": "index-record-set",
+      "index_schema": "octet-evidence-codebase-index/v1",
+      "normalization": "octet-evidence-codebase-normalization/v1",
+      "index_boundary": "Octet evidence codebase index proves artifact identity and linkage only; it does not claim whole-program correctness, semantic equivalence, complete dependency closure, distributed execution correctness, remote code mobility, standalone Valence release ownership, or formal proof unless a linked formal-proof receipt scopes that claim."
+    },
+    "epoch": {"status": "absent"},
+    "revisions": {
+      "fact_schema": "octet-evidence-codebase-index/v1",
+      "rules": {
+        "status": "unavailable",
+        "reason": "the fixed-rule program is identified by the rule IDs StartSeed and ReachExtension, which carry no revision string"
+      },
+      "semantics": {
+        "status": "unavailable",
+        "reason": "evaluator semantics are carried by RelationSemantics on each edge, which carries no revision string"
+      }
+    },
+    "inputs_digest": {
+      "algorithm": "blake3",
+      "value": "c1a2b3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "covers": "the compact JSON encoding of the record set"
+    },
+    "completeness": {"declared": "complete", "reason": null},
+    "relation_inventory": [
+      {"kind": "parent_link", "semantics": "parent_link", "availability": {"status": "available", "fact_count": 2}}
+    ],
+    "gaps": []
+  },
+  "request": {
+    "question": {"kind": "reachable-set", "start_identities": ["a"]},
+    "admitted_relations": ["parent_link"],
+    "limits": {"depth": 1, "facts": 1024, "tuples": 512, "work": 8192, "memory_bytes": 8388608, "output": 256}
+  },
+  "result": {
+    "status": {
+      "analysis": "stopped_by_limit",
+      "snapshot": "complete",
+      "question": "in_fragment",
+      "explanation": "complete",
+      "failure": null
+    },
+    "outcome": "exhausted",
+    "limit": {"name": "depth", "observed": 1, "limit_value": 1, "analysis_stopped": true},
+    "answer": {
+      "kind": "reachable-set",
+      "absence_is_a_claim": false,
+      "occurrences": [
+        {"occurrence": 0, "stable_id": "a", "depth": 0, "reason": {"kind": "origin"}},
+        {"occurrence": 1, "stable_id": "b", "depth": 1, "reason": {"kind": "typed", "relation": "parent_link", "semantics": "parent_link", "provenance": {"field": "parent_links", "value": "b"}, "establishes_dependency": false, "proof_support": false}}
+      ]
+    },
+    "derivation": {
+      "claims_minimal": false,
+      "selected": "one predecessor edge per reached occurrence",
+      "nodes": [
+        {"id": "0", "stable_id": "a", "depth": 0},
+        {"id": "1", "stable_id": "b", "depth": 1}
+      ],
+      "selected_edges": [
+        {"from": 0, "to": 1, "relation": "parent_link", "semantics": "parent_link", "provenance": {"field": "parent_links", "value": "b"}, "depth": 1}
+      ],
+      "closures": []
+    },
+    "counters": {"reached_occurrences": 2, "witness_nodes": 2, "selected_edges": 1, "closures": 0, "work_steps": 1, "tuples_derived": 1}
+  },
+  "boundary": "Octet evidence codebase index proves artifact identity and linkage only; it does not claim whole-program correctness, semantic equivalence, complete dependency closure, distributed execution correctness, remote code mobility, standalone Valence release ownership, or formal proof unless a linked formal-proof receipt scopes that claim."
+}

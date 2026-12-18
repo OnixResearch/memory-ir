@@ -1,0 +1,151 @@
+[package]
+name = "neural-stream-memory-ir-shell"
+version = "0.1.0"
+edition = "2024"
+description = "Imperative shell and Kamacite adapter for the Neural Stream Memory IR pilot."
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+members = ["."]
+resolver = "3"
+
+[workspace.metadata.octet]
+default_scope = ["--workspace"]
+cargo_check_args = ["--all-targets", "--all-features"]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "memory-ir-fixture"
+path = "src/bin/memory/ir/fixture.rs"
+
+[[bin]]
+name = "looped-patch-validate"
+path = "src/bin/memory/ir/looped-validate.rs"
+
+[[bin]]
+name = "summary-zoom-synthetic"
+path = "src/bin/memory/ir/summary-zoom.rs"
+
+[[bin]]
+name = "summary-zoom-source-certificate"
+path = "src/bin/memory/ir/summary-zoom-source-certificate.rs"
+
+[[bin]]
+name = "summary-zoom-final"
+path = "src/bin/memory/ir/summary-zoom-final.rs"
+
+[[bin]]
+name = "summary-zoom-final-evaluate"
+path = "src/bin/memory/ir/summary-zoom-final-evaluate.rs"
+
+[[bin]]
+name = "summary-zoom-effect-extract"
+path = "src/bin/memory/ir/summary-zoom-effect-extract.rs"
+
+[[test]]
+name = "payload-conformance"
+path = "tests/payload/conformance.rs"
+
+[[test]]
+name = "policy-configuration"
+path = "tests/policy/configuration.rs"
+
+[[test]]
+name = "repository-authority"
+path = "tests/repository/authority.rs"
+
+[[test]]
+name = "repository-flow"
+path = "tests/repository/flow.rs"
+
+[[test]]
+name = "repository-pointer"
+path = "tests/repository/pointer.rs"
+
+[[test]]
+name = "evidence-ingestion"
+path = "tests/ingestion/admission.rs"
+
+[[test]]
+name = "repository-query"
+path = "tests/query/conformance.rs"
+
+[[test]]
+name = "task-memory-image"
+path = "tests/image/conformance.rs"
+
+[[test]]
+name = "epoch-bound-summary-boundary"
+path = "tests/summary_zoom/conformance.rs"
+
+[[test]]
+name = "critical-memory-choreography"
+path = "tests/choreography/conformance.rs"
+
+[[test]]
+name = "interchange-records"
+path = "tests/interchange/records.rs"
+
+[[test]]
+name = "learned-memory-patch"
+path = "tests/patch/conformance.rs"
+
+[[test]]
+name = "looped-model-adapter"
+path = "tests/looped/conformance.rs"
+
+[[test]]
+name = "runtime-coordination"
+path = "tests/coordinator/conformance.rs"
+
+[[test]]
+name = "memory-compiler-pilot"
+path = "tests/pilot/conformance.rs"
+
+[[test]]
+name = "memory-operations"
+path = "tests/operations/conformance.rs"
+
+[[bin]]
+name = "preserves-tool"
+path = "src/bin/preserves/tool.rs"
+
+[[example]]
+name = "memory-observation"
+path = "examples/memory/observe.rs"
+
+[[example]]
+name = "scalar-lowering"
+path = "examples/scalar/lowering.rs"
+
+[dependencies]
+animus-runtime = { git = "https://github.com/OnixResearch/animus.git", rev = "eff17736a6330cfe8f5d8fec2d986b65ff885f8d", version = "=0.1.0", default-features = false }
+animus-std = { git = "https://github.com/OnixResearch/animus.git", rev = "eff17736a6330cfe8f5d8fec2d986b65ff885f8d", version = "=0.1.0", default-features = false, features = ["authoritative-completion"] }
+animus-std-check-exec = { git = "https://github.com/OnixResearch/animus.git", rev = "eff17736a6330cfe8f5d8fec2d986b65ff885f8d", version = "=0.1.0", default-features = false }
+animus-session-core = { git = "https://github.com/OnixResearch/animus.git", rev = "4f08f89d652a6e6c83b2a41fd9d3c7651daf5d68", default-features = false }
+blake3 = "1.8.2"
+cap-root-core = { git = "https://github.com/OnixResearch/animus.git", rev = "4f08f89d652a6e6c83b2a41fd9d3c7651daf5d68", version = "=0.1.0", default-features = false }
+chaoscontrol-sim-core = { git = "ssh://git@github.com/brittonr/chaoscontrol.git", rev = "b8c440ea3b19df796542e58e8ee36200e1c3db85", version = "=0.1.0" }
+choregraph-choreography = { git = "https://github.com/OnixResearch/choregraph.git", rev = "b3e08e19750f53bdbcae970cdf58a47a791ed20b", version = "=0.1.0" }
+durable-file-publication = { git = "https://github.com/OnixResearch/animus.git", rev = "4f08f89d652a6e6c83b2a41fd9d3c7651daf5d68" }
+clap = { version = "4.5", features = ["derive"] }
+kamacite-core = { git = "https://github.com/OnixResearch/kamacite", rev = "39c2f8e88a2706f3eb7e5397a64795c41db9416d" }
+mantle-build-contract = { git = "https://github.com/OnixResearch/mantle.git", rev = "7dfd37f155dab6e47c18dfd4b3e23f6320459e5a", version = "=0.1.0", default-features = false }
+neural-stream-concatenative-skill-core = { path = "../concatenative-skill-core" }
+neural-stream-memory-ir-contracts-core = { path = "../memory-ir-contracts-core" }
+neural-stream-memory-ir-core = { path = "../memory-ir-core" }
+neural-stream-memory-ir-image-core = { path = "../memory-ir-image-core", default-features = false }
+neural-stream-memory-ir-planner-core = { path = "../memory-ir-planner-core", default-features = false }
+neural-stream-memory-ir-policy-core = { path = "../memory-ir-policy-core", default-features = false }
+neural-stream-memory-ir-query-core = { path = "../memory-ir-query-core", default-features = false }
+neural-stream-memory-ir-store-core = { path = "../memory-ir-store-core", default-features = false }
+rustix = { version = "=1.1.4", features = ["event", "fs", "pipe", "process", "time"] }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "1.0.145", features = ["preserve_order"] }
+sha2 = "=0.10.9"
+
+[lints.rust]
+unsafe_code = "forbid"

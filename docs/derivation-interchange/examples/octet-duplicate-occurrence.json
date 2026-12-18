@@ -1,0 +1,92 @@
+{
+  "interchange": "derivation-interchange/1",
+  "snapshot": {
+    "snapshot_id": "8d9f0c0e5a6b4f2a1c3d5e7f90112233445566778899aabbccddeeff00112233",
+    "source_revision": {
+      "status": "recorded",
+      "kind": "per-artifact-digest",
+      "entries": [
+        {"artifact_locator": "artifacts/rail-findings.jsonl", "artifact_blake3": "hash-a"},
+        {"artifact_locator": "artifacts/rail-receipt.json", "artifact_blake3": "hash-b"}
+      ]
+    },
+    "scope": {
+      "kind": "index-record-set",
+      "index_schema": "octet-evidence-codebase-index/v1",
+      "normalization": "octet-evidence-codebase-normalization/v1",
+      "index_boundary": "Octet evidence codebase index proves artifact identity and linkage only; it does not claim whole-program correctness, semantic equivalence, complete dependency closure, distributed execution correctness, remote code mobility, standalone Valence release ownership, or formal proof unless a linked formal-proof receipt scopes that claim."
+    },
+    "epoch": {"status": "absent"},
+    "revisions": {
+      "fact_schema": "octet-evidence-codebase-index/v1",
+      "rules": {
+        "status": "unavailable",
+        "reason": "the fixed-rule program is identified by the rule IDs StartSeed and ReachExtension, which carry no revision string"
+      },
+      "semantics": {
+        "status": "unavailable",
+        "reason": "evaluator semantics are carried by RelationSemantics on each edge, which carries no revision string"
+      }
+    },
+    "inputs_digest": {
+      "algorithm": "blake3",
+      "value": "8d9f0c0e5a6b4f2a1c3d5e7f90112233445566778899aabbccddeeff00112233",
+      "covers": "the compact JSON encoding of the record set"
+    },
+    "completeness": {"declared": "complete", "reason": null},
+    "relation_inventory": [
+      {"kind": "parent_link", "semantics": "parent_link", "availability": {"status": "available", "fact_count": 1}},
+      {
+        "kind": "asserted_support",
+        "semantics": "asserted_support",
+        "availability": {
+          "status": "unavailable",
+          "reason": "evidence index records expose parent links, source references, shared labels, and content identity but no asserted dependency/support field; an asserted-support query is unavailable rather than inferred"
+        }
+      }
+    ],
+    "gaps": [
+      {"kind": "duplicate_stable_id", "stable_id": "rail-1", "occurrences": [1, 2]}
+    ]
+  },
+  "request": {
+    "question": {"kind": "reachable-set", "start_identities": ["rail-1#rule"]},
+    "admitted_relations": ["parent_link"],
+    "limits": {"depth": 8, "facts": 1024, "tuples": 512, "work": 8192, "memory_bytes": 8388608, "output": 256}
+  },
+  "result": {
+    "status": {
+      "analysis": "finished",
+      "snapshot": "incomplete",
+      "question": "in_fragment",
+      "explanation": "complete",
+      "failure": null
+    },
+    "outcome": "incomplete",
+    "answer": {
+      "kind": "reachable-set",
+      "absence_is_a_claim": false,
+      "occurrences": [
+        {"occurrence": 0, "stable_id": "rail-1#rule", "depth": 0, "reason": {"kind": "origin"}},
+        {"occurrence": 1, "stable_id": "rail-1", "depth": 1, "reason": {"kind": "typed", "relation": "parent_link", "semantics": "parent_link", "provenance": {"field": "parent_links", "value": "rail-1"}, "establishes_dependency": false, "proof_support": false}},
+        {"occurrence": 2, "stable_id": "rail-1", "depth": 1, "reason": {"kind": "typed", "relation": "parent_link", "semantics": "parent_link", "provenance": {"field": "parent_links", "value": "rail-1"}, "establishes_dependency": false, "proof_support": false}}
+      ]
+    },
+    "derivation": {
+      "claims_minimal": false,
+      "selected": "one predecessor edge per reached occurrence",
+      "nodes": [
+        {"id": "0", "stable_id": "rail-1#rule", "depth": 0},
+        {"id": "1", "stable_id": "rail-1", "depth": 1},
+        {"id": "2", "stable_id": "rail-1", "depth": 1}
+      ],
+      "selected_edges": [
+        {"from": 0, "to": 1, "relation": "parent_link", "semantics": "parent_link", "provenance": {"field": "parent_links", "value": "rail-1"}, "depth": 1},
+        {"from": 0, "to": 2, "relation": "parent_link", "semantics": "parent_link", "provenance": {"field": "parent_links", "value": "rail-1"}, "depth": 1}
+      ],
+      "closures": []
+    },
+    "counters": {"reached_occurrences": 3, "witness_nodes": 3, "selected_edges": 2, "closures": 0, "work_steps": 2, "tuples_derived": 2}
+  },
+  "boundary": "Octet evidence codebase index proves artifact identity and linkage only; it does not claim whole-program correctness, semantic equivalence, complete dependency closure, distributed execution correctness, remote code mobility, standalone Valence release ownership, or formal proof unless a linked formal-proof receipt scopes that claim."
+}

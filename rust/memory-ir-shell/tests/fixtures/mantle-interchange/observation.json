@@ -1,0 +1,38 @@
+{
+  "schema": "mantle.build-observation.v1",
+  "identity": "b3:eec8a88d7cf45a71eb0733f12a8c13519045889957d9479933990d67c7c3338d",
+  "request_identity": "b3:0671ac88bef5a090f0f927632308dcf4238a01f084acbf9b9b8445d85c57d77f",
+  "outcome": "success",
+  "products": [
+    {
+      "name": "tensor",
+      "artifact_identity": "b3:42020b90ce7c067121a9c13edd6ae8f5c6174dc1794df549830fff4b8ae812a8",
+      "store_identity": "b3:bf28ef765357adc1b8ab650399d8fe88ee5a1be08a7fbc602372f7afdaa6e0bf"
+    },
+    {
+      "name": "transcript",
+      "artifact_identity": "b3:e13a9cc9ef3ffa21f62eb52501287736466f268fbe4d96712fa12150de53dfbf",
+      "store_identity": "b3:bf28ef765357adc1b8ab650399d8fe88ee5a1be08a7fbc602372f7afdaa6e0bf"
+    }
+  ],
+  "builder_identity": "b3:bbb9b8056a83554bae7a1779a3eb74420a7b2b6bce12c573c2ba0d167ff8f97a",
+  "worker_identity": "b3:9d1c31aaac116670389b1acc9546855c9fc4e82650831f8b37f6cba4e9e20783",
+  "store_identity": "b3:bf28ef765357adc1b8ab650399d8fe88ee5a1be08a7fbc602372f7afdaa6e0bf",
+  "cache": {
+    "kind": "local",
+    "source_identity": "b3:5f01a6de79810b361bf7de8b09fd75f177b6d8cc78276d94b4662a8dae92d696"
+  },
+  "logs": [
+    "b3:9eac5d2ea4d2c6b2d9de84480b4e845a1ed901323c209e3a17a3c7d411935ff9"
+  ],
+  "metrics": [],
+  "receipt_identity": "b3:e4f7ee550139ffbc2e09e1c4b358ccc606d717834d699a8d3b1a85f67c422d50",
+  "non_claims": [
+    "build observation does not prove build correctness",
+    "build observation does not prove sandbox completeness",
+    "cache observation does not prove cache truth",
+    "product admission does not prove product semantics",
+    "build observation does not prove reproducibility",
+    "build observation does not establish release readiness"
+  ]
+}

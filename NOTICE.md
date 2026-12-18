@@ -1,0 +1,22 @@
+# Notice
+
+This checkout is an extraction, not the monorepo these notices were written
+for: it contains the `rust/memory-ir-*` workspaces, `scripts/`, and the root
+documents. Paths named here that fall outside `rust/memory-ir-*` --
+`rust/ns-port`, `rust/concatenative-skill-shell`,
+`software/bit_exact_175/rust`, `steel/ns_gru_model_data.scm`, and
+`hardware/boards/icepi_zero/` -- describe the upstream repository and are
+absent here; they are retained because the grant scope and its exclusions were
+selected for that tree, not re-derived for this one. Counts of workspaces quoted
+below describe that tree as well: this checkout contains nine crate workspaces.
+See `README.md` for the extraction provenance.
+
+This export is prepared from project records associated with OnixResearch and Robitzsch LLC. The root `LICENSE` is the verbatim GNU Affero General Public License version 3. The owner selects `AGPL-3.0-only` for all original, owner-controlled authored copyrightable work in this repository, whether maintained or historical, only to the extent the owner controls the rights to grant it. This includes original project prose, documentation and Cairn specs; original Python, Rust and Steel programs and historical or training scripts; independently original hardware RTL; and self-authored fictional or synthetic fixtures. In a file with mixed origins, the grant covers only the original portions whose rights the owner controls, not separately sourced portions. Repos…
+
+The eleven maintained Rust workspaces identify their original authored source as `AGPL-3.0-only`. Their path and Git dependencies are separately sourced and not relicensed by their consumers: in particular, `rust/ns-port` depends on `software/bit_exact_175/rust`, whose `src/model_data.rs` contains generated integer weight constants from historical model material. `rust/ns-port`'s source selection does not clear the rights to distribute a combined binary including that dependency. Crate-local generated Octet function-address records and test data with separately sourced or unproven underlying material do not acquire an AGPL grant merely by inclusion in a package. Examples include owner-emitted Mantle interchange records in `rust/memory-ir-shell/tests/fixtures/`, research receipts/probes embedded by `rust/concatenative-skill-shell/tests/reference.rs`, and generated memory-policy manifests embedded by `rust/memory-ir-shell/src/pilot/stages/conflict.rs`. Review the underlying inputs before treating any such fixture or future compiled bundle as covered.
+
+The export also contains research checkpoints and weights, generated results and model tables (including `steel/ns_gru_model_data.scm`, emitted from the historical Rust constants), mixed historical snapshots, generated netlists and bitstreams, retained PDFs and downloaded research, imported vendor/GPL hardware, external ChatGPT or model output, and other separately sourced material. Original Steel programs and independently original RTL are distinct from generated tables and inherited hardware. Self-authored fictional fixtures are distinct from outputs or fixtures containing unproven outside material. The latter assets are not blanket-licensed by the root `LICENSE`; see `LICENSE-PENDING.md` and preserve their actual upstream or separately granted terms. Inclusion does not establish ownership, readiness, or redistribution rights.
+
+Confirm ownership, contributor status, assignments, employment and prior agreements, third-party provenance, and publication strategy before making any part of the repository public. Selecting this grant for original work does not provide title or release authority, lift the publish-disabled state, establish remote reachability, or waive path and bundle denials. No compiled shell, combined binary, crate, or artifact is released by this local preparation; the grant must not be read as distribution clearance. This is a local grant-scope preparation, not an approved release.
+
+`hardware/boards/icepi_zero/vendor/icepi-zero-v1_3.lpf` is an unmodified copy from the Cheyao IcePi Zero gateware repository. Its license notice is preserved beside it as `LICENSE.icepi-gateware`. The vendor SDRAM controller is included under `hardware/boards/icepi_zero/vendor/gplv3/` with the GPLv3 text. `hardware/rtl/rwkv7_sdram_ctrl.sv` is a modified GPL-3.0-only derivative. The IcePi board RTL and distributed bitstreams that include this controller must comply with GPLv3.

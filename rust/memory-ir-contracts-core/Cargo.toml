@@ -1,0 +1,28 @@
+[package]
+name = "neural-stream-memory-ir-contracts-core"
+version = "0.1.0"
+edition = "2021"
+description = "Alloc-only typed Memory IR artifact envelopes and payload contracts."
+license = "AGPL-3.0-only"
+publish = false
+include = ["src/**", "Cargo.toml", "Cargo.lock", "LICENSE", "NOTICE.md"]
+
+[workspace]
+members = ["."]
+default-members = ["."]
+resolver = "3"
+
+[workspace.metadata.octet]
+default_scope = ["--workspace"]
+cargo_check_args = ["--all-targets", "--all-features"]
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

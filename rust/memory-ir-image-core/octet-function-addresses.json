@@ -1,0 +1,108 @@
+{
+  "schema": "octet.function-address.v1",
+  "schema_version": 1,
+  "receipt_class": "function-address-receipt",
+  "mode": "observe",
+  "domain": "octet.function-address.v1",
+  "canonicalizer": "octet-source-token-function-address-v1",
+  "producer": {
+    "name": "octet",
+    "role": "rust-source-shape-producer"
+  },
+  "tool": "0.1.0",
+  "source_envelopes": [
+    {
+      "path": "src/image/dependency.rs",
+      "language": "rust",
+      "source_identity": "b3:decdf25da3171b2da6b3c14a51b36cb7c94488dbea9df99848551d166643c7f1"
+    }
+  ],
+  "records": [
+    {
+      "path": "src/image/dependency.rs",
+      "name": "bundle",
+      "line": 1,
+      "column": 1,
+      "start_byte": 0,
+      "end_byte": 2100,
+      "function_address": "b3:3350087ec6fb73def68cd2a2c62196e33bcc3501f88a41aaad57222d5703fa70",
+      "normalized_body_hash": "b3:252b79987f13d48ea492bdc9d1f4e1046d7bb5002b26540136f063c8025532fe",
+      "dependency_set_hash": "b3:7e12b7ef4fe3f06ab7a728692d440cd218e8c18c341d0eb260c8efbbfec4d102",
+      "dependency_identity_kind": "source-token-set",
+      "dependency_identity_status": "source-scanner-token-set",
+      "source_identity": "b3:decdf25da3171b2da6b3c14a51b36cb7c94488dbea9df99848551d166643c7f1",
+      "review": null,
+      "evidence": null,
+      "caveats": []
+    }
+  ],
+  "diagnostic_count": 1,
+  "kamacite_projection": {
+    "artifact_class": "function-address-receipt",
+    "compatibility_projection": "kamacite.function-address-receipt.v1.compat-json",
+    "canonical_identity_owner": "kamacite-preserves-bytes",
+    "identity_algorithm": "blake3"
+  },
+  "preserves_handoff": {
+    "contract": "octet-to-kamacite-function-address-v1",
+    "canonical_identity_owner": "kamacite-preserves-bytes",
+    "json_projection_role": "operator-debug-compatibility-projection",
+    "rust_reparse_required": "not-required",
+    "span_recomputation_required": "not-required",
+    "required_record_fields": [
+      "path",
+      "name",
+      "start_byte",
+      "end_byte",
+      "function_address",
+      "dependency_set_hash",
+      "dependency_identity_kind",
+      "source_identity"
+    ]
+  },
+  "evidence_chain_handoff": {
+    "schema": "octet.evidence-chain.producer-handoff.v1",
+    "evidence_kind": "function-address",
+    "producer": {
+      "name": "octet",
+      "role": "rust-source-shape-producer",
+      "tool_version": "0.1.0"
+    },
+    "run_identity": "b3:f4cb23ebff7368fbaf5cecf4f175a54f250dbd7ccaa8d200ee7e6f97dc069108",
+    "policy_hash": "b3:a9b6a8fe011433cc5655a8f1c23500d70ef958d642d6b6ba4c2dc8ed5f0f5fb6",
+    "profile_hash": "b3:04b1a115354ddcb906d1754b86d11d51f76c65b75d4cbce637b05a49e62d020a",
+    "canonical_authority": "kamacite-preserves-bytes",
+    "canonical_roots": [
+      {
+        "kind": "function-address-record-root",
+        "digest": "b3:357c288d4fecc11bb0c05738f0bcc6a494f04f5f7c9f0420dfb74d465df489db"
+      }
+    ],
+    "parent_links": [
+      {
+        "kind": "source-envelope",
+        "digest": "b3:decdf25da3171b2da6b3c14a51b36cb7c94488dbea9df99848551d166643c7f1"
+      }
+    ],
+    "projections": [
+      {
+        "kind": "compatibility-json",
+        "artifact": "function-addresses.json",
+        "digest": "b3:357c288d4fecc11bb0c05738f0bcc6a494f04f5f7c9f0420dfb74d465df489db",
+        "authority": "non-authoritative-projection"
+      }
+    ],
+    "non_claims": [
+      "not Rust semantic correctness",
+      "not compiler correctness",
+      "not whole-program safety",
+      "not release eligibility"
+    ]
+  },
+  "non_claims": [
+    "not Rust semantic correctness",
+    "not compiler correctness",
+    "not whole-program safety",
+    "not release eligibility"
+  ]
+}

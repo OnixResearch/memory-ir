@@ -1,0 +1,142 @@
+{
+  "schema": "octet.function-address.v1",
+  "schema_version": 1,
+  "receipt_class": "function-address-receipt",
+  "mode": "observe",
+  "domain": "octet.function-address.v1",
+  "canonicalizer": "octet-source-token-function-address-v1",
+  "producer": {
+    "name": "octet",
+    "role": "rust-source-shape-producer"
+  },
+  "tool": "0.1.0",
+  "source_envelopes": [
+    {
+      "path": "src/store/resume.rs",
+      "language": "rust",
+      "source_identity": "b3:89d04723db9ff2bf4ca1eb5f5e743e1bdecfa01df0ff92e5cf422f95915df796"
+    }
+  ],
+  "records": [
+    {
+      "path": "src/store/resume.rs",
+      "name": "decide_recovery",
+      "line": 37,
+      "column": 1,
+      "start_byte": 1574,
+      "end_byte": 2478,
+      "function_address": "b3:3e4f644b5cfca440c43f400749b4e1d9450a8c98ab57afb933c0b1d3ac12803e",
+      "normalized_body_hash": "b3:26b38b358cef9b17c8337865897b35a8ed72df4006fc7d28f70f84878bd2d24f",
+      "dependency_set_hash": "b3:8bf4cd680c125753044638b96047e6f7e3cb795dfeaf55cefab4c97218480143",
+      "dependency_identity_kind": "source-token-set",
+      "dependency_identity_status": "source-scanner-token-set",
+      "source_identity": "b3:89d04723db9ff2bf4ca1eb5f5e743e1bdecfa01df0ff92e5cf422f95915df796",
+      "review": null,
+      "evidence": null,
+      "caveats": []
+    },
+    {
+      "path": "src/store/resume.rs",
+      "name": "validate_recovery_binding",
+      "line": 59,
+      "column": 1,
+      "start_byte": 2480,
+      "end_byte": 2969,
+      "function_address": "b3:47e12a147ae8f442c5cd6aa387c5e5b05f64c543cd528e80673ff8073e0933ab",
+      "normalized_body_hash": "b3:283011a54bd0eb91e7ba5c96a3fe6edb662021bf45eaa590f81c631796776a39",
+      "dependency_set_hash": "b3:08cc7ea7537df0d27e41e4519653b0cbd09bc152abca03119d1d99b7790decbb",
+      "dependency_identity_kind": "source-token-set",
+      "dependency_identity_status": "source-scanner-token-set",
+      "source_identity": "b3:89d04723db9ff2bf4ca1eb5f5e743e1bdecfa01df0ff92e5cf422f95915df796",
+      "review": null,
+      "evidence": null,
+      "caveats": []
+    },
+    {
+      "path": "src/store/resume.rs",
+      "name": "decide_committed_recovery",
+      "line": 71,
+      "column": 1,
+      "start_byte": 2971,
+      "end_byte": 3656,
+      "function_address": "b3:efe1dd2464424ccec76cb361e38bf3d3657e4d57b558640d2e4c9b8969ac3be4",
+      "normalized_body_hash": "b3:5654a63923e2969702a5263c910cb56e5d228305181c22a44d1813aad6d82a3a",
+      "dependency_set_hash": "b3:2e83c24958978ffe7512d9e531eda07276cc6f9ed5e63886646c7d75f2a2f487",
+      "dependency_identity_kind": "source-token-set",
+      "dependency_identity_status": "source-scanner-token-set",
+      "source_identity": "b3:89d04723db9ff2bf4ca1eb5f5e743e1bdecfa01df0ff92e5cf422f95915df796",
+      "review": null,
+      "evidence": null,
+      "caveats": []
+    }
+  ],
+  "diagnostic_count": 3,
+  "kamacite_projection": {
+    "artifact_class": "function-address-receipt",
+    "compatibility_projection": "kamacite.function-address-receipt.v1.compat-json",
+    "canonical_identity_owner": "kamacite-preserves-bytes",
+    "identity_algorithm": "blake3"
+  },
+  "preserves_handoff": {
+    "contract": "octet-to-kamacite-function-address-v1",
+    "canonical_identity_owner": "kamacite-preserves-bytes",
+    "json_projection_role": "operator-debug-compatibility-projection",
+    "rust_reparse_required": "not-required",
+    "span_recomputation_required": "not-required",
+    "required_record_fields": [
+      "path",
+      "name",
+      "start_byte",
+      "end_byte",
+      "function_address",
+      "dependency_set_hash",
+      "dependency_identity_kind",
+      "source_identity"
+    ]
+  },
+  "evidence_chain_handoff": {
+    "schema": "octet.evidence-chain.producer-handoff.v1",
+    "evidence_kind": "function-address",
+    "producer": {
+      "name": "octet",
+      "role": "rust-source-shape-producer",
+      "tool_version": "0.1.0"
+    },
+    "run_identity": "b3:e0f2ab658de37c08b3820f60ac0a6307ea3eea80398cf7b7bb2c70c0e50477fd",
+    "policy_hash": "b3:45ead2486206eb6f3f2b7bef421ea727bdcfdf1155a0c34d70a77ef2e365b24c",
+    "profile_hash": "b3:04b1a115354ddcb906d1754b86d11d51f76c65b75d4cbce637b05a49e62d020a",
+    "canonical_authority": "kamacite-preserves-bytes",
+    "canonical_roots": [
+      {
+        "kind": "function-address-record-root",
+        "digest": "b3:8bb640952c71b0e1d9961e4c4432843d4c5600b1862d85a6e730fda4342ddbfc"
+      }
+    ],
+    "parent_links": [
+      {
+        "kind": "source-envelope",
+        "digest": "b3:89d04723db9ff2bf4ca1eb5f5e743e1bdecfa01df0ff92e5cf422f95915df796"
+      }
+    ],
+    "projections": [
+      {
+        "kind": "compatibility-json",
+        "artifact": "function-addresses.json",
+        "digest": "b3:8bb640952c71b0e1d9961e4c4432843d4c5600b1862d85a6e730fda4342ddbfc",
+        "authority": "non-authoritative-projection"
+      }
+    ],
+    "non_claims": [
+      "not Rust semantic correctness",
+      "not compiler correctness",
+      "not whole-program safety",
+      "not release eligibility"
+    ]
+  },
+  "non_claims": [
+    "not Rust semantic correctness",
+    "not compiler correctness",
+    "not whole-program safety",
+    "not release eligibility"
+  ]
+}

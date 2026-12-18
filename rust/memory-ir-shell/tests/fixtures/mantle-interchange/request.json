@@ -1,0 +1,16 @@
+{
+  "schema": "mantle.build-request.v1",
+  "identity": "b3:0671ac88bef5a090f0f927632308dcf4238a01f084acbf9b9b8445d85c57d77f",
+  "idempotency_key": "b3:50e1038c99884ca2cb65dd403c34873ace6a91520aaaa5aa198ba8e605a60569",
+  "effect_identity": "b3:e646fdc89f4a3d56a1d67eef4fbea863d4b45a2cf3ba8f161bd0171d6ee510fa",
+  "attempt_identity": "b3:003dcb447d9ccdc4219a180ce435c29055c91bf9177b73ae8d0e56453b32c2e2",
+  "candidate_identity": "b3:96b6ad25a8d9c541cf22e7a5670c037c3209fa5d2a2e424117a4b1be7ac3b42b",
+  "pipeline_revision_identity": "b3:7a8f0fdadac0aae03c6fbe8db029c8c5b1d3f529e97a65c58077fce089da15df",
+  "plan_identity": "b3:65a6dca38c89df9cb88b6975586e5f3c3c2be7a7382d2d957eee3ccc39a3800f",
+  "policy_identity": "b3:a18072bb516927e16c6ad3c209122a02eadeb743827abb93313b704ad4771dad",
+  "platform": "x86_64-linux",
+  "required_products": [
+    "tensor",
+    "transcript"
+  ]
+}

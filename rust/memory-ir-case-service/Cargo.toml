@@ -1,0 +1,23 @@
+[package]
+name = "neural-stream-memory-ir-case-service"
+version = "0.1.0"
+edition = "2024"
+description = "Creator-issued AGPL synthetic episode repository and authenticated local query service."
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+members = ["."]
+resolver = "3"
+
+[dependencies]
+blake3 = "=1.8.2"
+neural-stream-memory-ir-contracts-core = { path = "../memory-ir-contracts-core" }
+neural-stream-memory-ir-query-core = { path = "../memory-ir-query-core" }
+neural-stream-memory-ir-store-core = { path = "../memory-ir-store-core" }
+rustix = { version = "=1.1.4", features = ["event", "fs", "net", "process"] }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "=1.0.145", features = ["preserve_order"] }
+
+[lints.rust]
+unsafe_code = "forbid"

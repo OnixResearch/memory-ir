@@ -1,0 +1,34 @@
+[package]
+name = "neural-stream-memory-ir-query-core"
+version = "0.1.0"
+edition = "2021"
+description = "Alloc-only deterministic epoch-bound repository query, paging, and recall policy."
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+members = ["."]
+default-members = ["."]
+resolver = "3"
+
+[workspace.metadata.octet]
+default_scope = ["--workspace"]
+cargo_check_args = ["--all-targets", "--all-features"]
+
+[lib]
+path = "src/lib.rs"
+
+[[test]]
+name = "repository-query"
+path = "tests/query/conformance.rs"
+
+[features]
+default = []
+
+[dependencies]
+neural-stream-memory-ir-contracts-core = { path = "../memory-ir-contracts-core", default-features = false }
+neural-stream-memory-ir-planner-core = { path = "../memory-ir-planner-core", default-features = false }
+neural-stream-memory-ir-store-core = { path = "../memory-ir-store-core", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"

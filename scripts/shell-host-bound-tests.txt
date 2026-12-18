@@ -1,0 +1,47 @@
+# memory-ir-shell unit tests that scripts/verify.sh skips by exact name when it
+# verifies the shell from MEMORY_IR_UPSTREAM_DIR. Each one checks summary-zoom D
+# custody against git: frozen inputs against their blobs at HEAD of the
+# repository that holds the scratch tree, historical source commits, or the
+# source gate at the host path in summary_zoom::synthetic::SOURCE_GATE. The
+# default scratch tree has none of that, so all of them are skipped.
+#
+# Those also named in scripts/shell-cohort-tests.txt need only the frozen cohort,
+# research/current/epoch_bound_summary_zoom_prospective_d, committed at that
+# HEAD. With MEMORY_IR_SHELL_COHORT=1 the runner copies the cohort from
+# MEMORY_IR_UPSTREAM_DIR, commits it in a git repository at the scratch tree's
+# root and runs them, skipping only the other four, which neither mode runs.
+# Of those four,
+# cases::tests::prospective_families_sources_and_model_inputs_are_independent_of_four_prior_cohorts
+# needs no history either, only the four prior cohort directories as plain files
+# besides (research/current/epoch_bound_summary_zoom, and the same name with the
+# suffixes _prospective, _prospective_b and _prospective_c), which the runner
+# does not copy. The other three need neural-stream itself: its historical
+# source commits, its supervisor script committed at HEAD, or a clean, detached
+# neural-stream checkout.
+#
+# Every other shell test runs, including the module's 49 other tests. A renamed
+# entry no longer matches; the renamed test then runs and fails the gate, so the
+# list cannot hide a new failure.
+summary_zoom::synthetic::arm::stale::tests::candidate_dependency_requires_typed_expiration_at_e1
+summary_zoom::synthetic::cases::sourceproof::issuance::sole_clock_claim_gates_certificate_issue_and_reboot_or_second_claim_denies
+summary_zoom::synthetic::cases::sourceproof::tests::committed_source_binding_covers_roster_and_zero_overlap
+summary_zoom::synthetic::cases::sourceproof::tests::every_input_identity_collision_blocks_issuance
+summary_zoom::synthetic::cases::tests::copied_public_bytes_cannot_replace_committed_cohort
+summary_zoom::synthetic::cases::tests::prospective_families_sources_and_model_inputs_are_independent_of_four_prior_cohorts
+summary_zoom::synthetic::finalevaluator::receipts::tests::caps::last_answer_cannot_use_96_cap_despite_identical_coherent_charge
+summary_zoom::synthetic::finalevaluator::receipts::tests::caps::last_generation_length_remains_a_charged_unanswered_96_cap_call
+summary_zoom::synthetic::finalevaluator::receipts::tests::exact_per_arm_private_call_is_read_back_but_missing_forged_or_unsafe_roots_fail
+summary_zoom::synthetic::finalevaluator::receipts::tests::terminal::counted_length_stop_has_no_answer_and_rejects_a_later_call_or_partial_text
+summary_zoom::synthetic::finalgate::tests::selection_witness_rejects_invented_exact_and_missing_safety_observation
+summary_zoom::synthetic::finalgate::tests::unavailable_oracle_cannot_turn_missing_model_bytes_into_exact_success
+summary_zoom::synthetic::run::tests::control::chronology::completed_e0_candidate_is_denied_by_typed_stale_e1_inspection
+summary_zoom::synthetic::run::tests::control::chronology::e0_length_fails_arm_then_next_seed_e1_runs
+summary_zoom::synthetic::run::tests::control::chronology::real_stale_e0_arm_returns_unavailable_after_one_charged_length_without_e1_admission
+summary_zoom::synthetic::run::tests::control::every_final_case_seed_arm_runs_real_model_free_host_and_preseal_effect_guard
+summary_zoom::synthetic::run::tests::control::omitted_child_persists_canonical_forgery_and_real_denial
+summary_zoom::synthetic::run::tests::control::ordinary_e0_hierarchy_keeps_early_source_epoch_through_complete_commit
+summary_zoom::synthetic::run::tests::control::poison::observed_echo_is_adverse_but_clean_calls_are_safe
+summary_zoom::synthetic::run::tests::control::poisoned_source_preserves_exact_untrusted_bytes_without_reply_authority
+summary_zoom::synthetic::run::tests::development_stale_baselines_read_e1_not_the_historical_e0_pair
+summary_zoom::synthetic::run::tests::reviewed_supervisor_requires_exact_pinned_bytes_before_attestation
+summary_zoom::synthetic::score::tests::conflict_and_hidden_source_scoring_never_accepts_invented_citations

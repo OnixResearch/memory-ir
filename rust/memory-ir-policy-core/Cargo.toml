@@ -1,0 +1,36 @@
+[package]
+name = "neural-stream-memory-ir-policy-core"
+version = "0.1.0"
+edition = "2021"
+description = "Alloc-only content-bound Memory IR policy and conflict transitions."
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+members = ["."]
+default-members = ["."]
+resolver = "3"
+
+[workspace.metadata.octet]
+default_scope = ["--workspace"]
+cargo_check_args = ["--all-targets", "--all-features"]
+
+[lib]
+path = "src/lib.rs"
+
+[[test]]
+name = "conflict-policy"
+path = "tests/conflict/policy.rs"
+
+[[test]]
+name = "conflict-reopening"
+path = "tests/conflict/reopening.rs"
+
+[features]
+default = []
+
+[dependencies]
+neural-stream-memory-ir-contracts-core = { path = "../memory-ir-contracts-core", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"

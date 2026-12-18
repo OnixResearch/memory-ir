@@ -1,0 +1,32 @@
+[package]
+name = "neural-stream-memory-ir-derived-state-eval"
+version = "0.1.0"
+edition = "2021"
+description = "Alloc-only derived-state evaluation harness over the Memory IR planner, policy, and query cores."
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+members = ["."]
+default-members = ["."]
+resolver = "3"
+
+[workspace.metadata.octet]
+default_scope = ["--workspace"]
+cargo_check_args = ["--all-targets", "--all-features"]
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+
+[dependencies]
+neural-stream-memory-ir-contracts-core = { path = "../memory-ir-contracts-core", default-features = false }
+neural-stream-memory-ir-planner-core = { path = "../memory-ir-planner-core", default-features = false }
+neural-stream-memory-ir-policy-core = { path = "../memory-ir-policy-core", default-features = false }
+neural-stream-memory-ir-query-core = { path = "../memory-ir-query-core", default-features = false }
+neural-stream-memory-ir-store-core = { path = "../memory-ir-store-core", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
